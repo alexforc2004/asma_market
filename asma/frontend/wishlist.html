@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة الأمنيات - متجر أسماء للحجاب</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <h2 class="mb-0 text-rose-600" style="font-family: 'Playfair Display', serif;">متجر أسماء</h2>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="deals.html">العروض</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">من نحن</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">اتصل بنا</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <a href="wishlist.html" class="text-decoration-none me-3 position-relative">
+                        <i class="fas fa-heart text-rose-500"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-rose-500" id="wishlist-counter">
+                            0
+                        </span>
+                    </a>
+                    <a href="pannier.html" class="text-decoration-none position-relative">
+                        <i class="fas fa-shopping-cart text-olive-600"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-olive-600" id="cart-counter">
+                            0
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-rose-50 py-5">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="display-4 fw-bold text-rose-800 mb-3" style="font-family: 'Playfair Display', serif;">
+                    قائمة الأمنيات
+                </h1>
+                <p class="lead text-rose-600">منتجاتك المفضلة في مكان واحد</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wishlist Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4" id="wishlist-items">
+                <!-- Wishlist items will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-olive-800 text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="mb-4" style="font-family: 'Playfair Display', serif;">متجر أسماء</h3>
+                    <p class="text-olive-200">
+                        متجرك المفضل للحجاب العصري والأنيق. نوفر لك أجمل التصاميم بجودة عالية وأسعار مناسبة.
+                    </p>
+                </div>
+                
+                <div class="col-lg-2">
+                    <h5 class="mb-4">روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-olive-200 text-decoration-none">الرئيسية</a></li>
+                        <li class="mb-2"><a href="products.html" class="text-olive-200 text-decoration-none">المنتجات</a></li>
+                        <li class="mb-2"><a href="deals.html" class="text-olive-200 text-decoration-none">العروض</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-olive-200 text-decoration-none">من نحن</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h5 class="mb-4">تواصلي معنا</h5>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-phone text-rose-300 me-2"></i>
+                        <span class="text-olive-200">+212 6XX XXX XXX</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-envelope text-rose-300 me-2"></i>
+                        <span class="text-olive-200">asma@hijabstore.ma</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-map-marker-alt text-rose-300 me-2"></i>
+                        <span class="text-olive-200">الرباط، المغرب</span>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4 border-olive-600">
+            
+            <div class="text-center">
+                <p class="mb-0 text-olive-200">
+                    © 2025 متجر أسماء للحجاب. جميع الحقوق محفوظة.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="wishlist.js"></script>
+</body>
+</html>

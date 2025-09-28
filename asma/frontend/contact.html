@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتصل بنا - متجر أسماء للحجاب</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+     Navigation 
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <h2 class="mb-0 text-rose-600" style="font-family: 'Playfair Display', serif;">متجر أسماء</h2>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="deals.html">العروض</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">من نحن</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">اتصل بنا</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <a href="wishlist.html" class="text-decoration-none me-3 position-relative">
+                        <i class="fas fa-heart text-rose-500"></i>
+                        <span id="wishlist-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-rose-500">
+                            0
+                        </span>
+                    </a>
+                    <a href="pannier.html" class="text-decoration-none position-relative">
+                        <i class="fas fa-shopping-cart text-olive-600"></i>
+                        <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-olive-600">
+                            0
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+     Contact Hero Section 
+    <section class="bg-gradient-to-r from-rose-50 to-sky-50 py-5">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="display-4 fw-bold text-olive-800 mb-3" style="font-family: 'Playfair Display', serif;">
+                    تواصلي معنا
+                </h1>
+                <p class="lead text-olive-600">
+                    نحن هنا للإجابة على جميع استفساراتك ومساعدتك في اختيار الحجاب المناسب
+                </p>
+            </div>
+        </div>
+    </section>
+
+     Contact Form Section 
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                 Contact Form 
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h3 class="text-olive-800 mb-4" style="font-family: 'Playfair Display', serif;">
+                                أرسلي لنا رسالة
+                            </h3>
+                            
+                            <form id="contactForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="name" class="form-label">الاسم الكامل *</label>
+                                        <input type="text" class="form-control" id="name" name="name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="email" class="form-label">البريد الإلكتروني *</label>
+                                        <input type="email" class="form-control" id="email" name="email" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">رقم الهاتف</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label">الموضوع *</label>
+                                    <select class="form-select" id="subject" name="subject" required>
+                                        <option value="">اختاري الموضوع</option>
+                                        <option value="استفسار عن منتج">استفسار عن منتج</option>
+                                        <option value="طلب خاص">طلب خاص</option>
+                                        <option value="شكوى">شكوى</option>
+                                        <option value="اقتراح">اقتراح</option>
+                                        <option value="أخرى">أخرى</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label for="message" class="form-label">الرسالة *</label>
+                                    <textarea class="form-control" id="message" name="message" rows="5" required placeholder="اكتبي رسالتك هنا..."></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-rose btn-lg w-100" id="submitBtn">
+                                    <i class="fas fa-paper-plane me-2"></i>
+                                    إرسال الرسالة
+                                </button>
+                            </form>
+                            
+                             Success/Error Messages 
+                            <div id="contactMessage" class="mt-3" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                 Contact Info 
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h4 class="text-olive-800 mb-4" style="font-family: 'Playfair Display', serif;">
+                                معلومات التواصل
+                            </h4>
+                            
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-rose-100 rounded-circle p-3 me-3">
+                                    <i class="fas fa-phone text-rose-600"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">الهاتف</h6>
+                                    <p class="text-muted mb-0">+212 6XX XXX XXX</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-olive-100 rounded-circle p-3 me-3">
+                                    <i class="fas fa-envelope text-olive-600"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">البريد الإلكتروني</h6>
+                                    <p class="text-muted mb-0">asma@hijabstore.ma</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-sky-100 rounded-circle p-3 me-3">
+                                    <i class="fas fa-map-marker-alt text-sky-600"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">العنوان</h6>
+                                    <p class="text-muted mb-0">الرباط، المغرب</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-center">
+                                <div class="bg-rose-100 rounded-circle p-3 me-3">
+                                    <i class="fas fa-clock text-rose-600"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">ساعات العمل</h6>
+                                    <p class="text-muted mb-0">9:00 - 18:00 (الإثنين - السبت)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                     Social Media 
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4 text-center">
+                            <h4 class="text-olive-800 mb-4" style="font-family: 'Playfair Display', serif;">
+                                تابعينا على
+                            </h4>
+                            
+                            <div class="d-flex justify-content-center gap-3">
+                                <a href="#" class="btn btn-outline-rose rounded-circle">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="btn btn-outline-rose rounded-circle">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="btn btn-outline-rose rounded-circle">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                                <a href="#" class="btn btn-outline-rose rounded-circle">
+                                    <i class="fab fa-tiktok"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     FAQ Section 
+    <section class="py-5 bg-rose-50">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-olive-800 mb-3" style="font-family: 'Playfair Display', serif;">
+                    الأسئلة الشائعة
+                </h2>
+                <p class="text-olive-600">إجابات على أكثر الأسئلة شيوعاً</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item border-0 shadow-sm mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    كيف يمكنني طلب منتج معين؟
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    يمكنك تصفح منتجاتنا من صفحة المنتجات وإضافة ما يعجبك للسلة، أو التواصل معنا مباشرة لطلب منتج معين.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item border-0 shadow-sm mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    ما هي طرق الدفع المتاحة؟
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    نوفر الدفع عند الاستلام في جميع أنحاء المغرب، كما يمكن الدفع عبر التحويل البنكي.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item border-0 shadow-sm mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    كم تستغرق مدة التوصيل؟
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    التوصيل يستغرق من 2-5 أيام عمل حسب المدينة. التوصيل مجاني للطلبات أكثر من 200 درهم.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item border-0 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    هل يمكنني إرجاع المنتج؟
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    نعم، يمكن إرجاع المنتج خلال 7 أيام من الاستلام بشرط أن يكون في حالته الأصلية.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     Footer 
+    <footer class="bg-olive-800 text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="mb-4" style="font-family: 'Playfair Display', serif;">متجر أسماء</h3>
+                    <p class="text-olive-200">
+                        متجرك المفضل للحجاب العصري والأنيق. نوفر لك أجمل التصاميم بجودة عالية وأسعار مناسبة.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-rose-300 fs-5"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-rose-300 fs-5"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-rose-300 fs-5"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2">
+                    <h5 class="mb-4">روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-olive-200 text-decoration-none">الرئيسية</a></li>
+                        <li class="mb-2"><a href="products.html" class="text-olive-200 text-decoration-none">المنتجات</a></li>
+                        <li class="mb-2"><a href="deals.html" class="text-olive-200 text-decoration-none">العروض</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-olive-200 text-decoration-none">من نحن</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h5 class="mb-4">خدمة العملاء</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="contact.html" class="text-olive-200 text-decoration-none">اتصل بنا</a></li>
+                        <li class="mb-2"><a href="#" class="text-olive-200 text-decoration-none">سياسة الإرجاع</a></li>
+                        <li class="mb-2"><a href="#" class="text-olive-200 text-decoration-none">الشحن والتوصيل</a></li>
+                        <li class="mb-2"><a href="#" class="text-olive-200 text-decoration-none">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h5 class="mb-4">تواصلي معنا</h5>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-phone text-rose-300 me-2"></i>
+                        <span class="text-olive-200">+212 6XX XXX XXX</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-envelope text-rose-300 me-2"></i>
+                        <span class="text-olive-200">asma@hijabstore.ma</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-map-marker-alt text-rose-300 me-2"></i>
+                        <span class="text-olive-200">الرباط، المغرب</span>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4 border-olive-600">
+            
+            <div class="text-center">
+                <p class="mb-0 text-olive-200">
+                    © 2025 متجر أسماء للحجاب. جميع الحقوق محفوظة.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const messageDiv = document.getElementById('contactMessage');
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+            
+            // Show loading state
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>جاري الإرسال...';
+            submitBtn.disabled = true;
+            
+            try {
+                const response = await fetch('contact.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    messageDiv.innerHTML = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>
+                            ${result.message}
+                        </div>
+                    `;
+                    document.getElementById('contactForm').reset();
+                } else {
+                    throw new Error(result.message || 'حدث خطأ في الإرسال');
+                }
+                
+            } catch (error) {
+                console.error('Contact form error:', error);
+                messageDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        حدث خطأ في إرسال الرسالة. يرجى المحاولة مرة أخرى.
+                    </div>
+                `;
+            } finally {
+                // Reset button state
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>إرسال الرسالة';
+                submitBtn.disabled = false;
+                messageDiv.style.display = 'block';
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                }, 5000);
+            }
+        });
+        
+        // Update cart and wishlist counters
+        function updateCounters() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+            
+            document.getElementById('cart-count').textContent = cart.length;
+            document.getElementById('wishlist-count').textContent = wishlist.length;
+        }
+        
+        // Update counters on page load
+        updateCounters();
+    </script>
+</body>
+</html>

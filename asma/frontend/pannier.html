@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السلة - متجر أسماء للحجاب</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <h2 class="mb-0 text-rose-600" style="font-family: 'Playfair Display', serif;">متجر أسماء</h2>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="deals.html">العروض</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">من نحن</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">اتصل بنا</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <a href="wishlist.html" class="text-decoration-none me-3 position-relative">
+                        <i class="fas fa-heart text-rose-500"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-rose-500" id="wishlist-counter">
+                            0
+                        </span>
+                    </a>
+                    <a href="pannier.html" class="text-decoration-none position-relative">
+                        <i class="fas fa-shopping-cart text-olive-600"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-olive-600" id="cart-counter">
+                            0
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-olive-50 py-5">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="display-4 fw-bold text-olive-800 mb-3" style="font-family: 'Playfair Display', serif;">
+                    سلة التسوق
+                </h1>
+                <p class="lead text-olive-600">راجعي منتجاتك المختارة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-olive-50 border-0">
+                            <h5 class="mb-0 text-olive-800">منتجاتك المختارة</h5>
+                        </div>
+                        <div class="card-body" id="cart-items">
+                            <!-- Cart items will be loaded here by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-rose-50 border-0">
+                            <h5 class="mb-0 text-rose-800">ملخص الطلب</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>المجموع الفرعي:</span>
+                                <span id="subtotal">0 درهم</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>الشحن:</span>
+                                <span>مجاني</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-4">
+                                <strong>المجموع الكلي:</strong>
+                                <strong id="total" class="text-rose-600">0 درهم</strong>
+                            </div>
+                            <button class="btn btn-rose w-100 mb-3" onclick="proceedToCheckout()">
+                                <i class="fas fa-credit-card me-2"></i>
+                                إتمام الطلب
+                            </button>
+                            <a href="products.html" class="btn btn-outline-olive w-100">
+                                <i class="fas fa-arrow-right me-2"></i>
+                                متابعة التسوق
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-rose-50">
+                    <h5 class="modal-title text-rose-800">إتمام الطلب</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="checkoutForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">الاسم الأول *</label>
+                                <input type="text" class="form-control" name="firstName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">الاسم الأخير *</label>
+                                <input type="text" class="form-control" name="lastName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">رقم الهاتف *</label>
+                                <input type="tel" class="form-control" name="phone" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">المدينة *</label>
+                                <select class="form-select" name="city" required>
+                                    <option value="">اختاري المدينة</option>
+                                    <option value="الرباط">الرباط</option>
+                                    <option value="الدار البيضاء">الدار البيضاء</option>
+                                    <option value="فاس">فاس</option>
+                                    <option value="مراكش">مراكش</option>
+                                    <option value="طنجة">طنجة</option>
+                                    <option value="أكادير">أكادير</option>
+                                    <option value="مكناس">مكناس</option>
+                                    <option value="وجدة">وجدة</option>
+                                    <option value="تطوان">تطوان</option>
+                                    <option value="القنيطرة">القنيطرة</option>
+                                    <option value="أخرى">أخرى</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">العنوان التفصيلي *</label>
+                                <textarea class="form-control" name="address" rows="3" placeholder="الحي، الشارع، رقم المنزل..." required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">ملاحظات إضافية</label>
+                                <textarea class="form-control" name="notes" rows="2" placeholder="أي ملاحظات خاصة بالطلب..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 p-3 bg-light rounded">
+                            <h6 class="text-olive-800 mb-3">ملخص الطلب:</h6>
+                            <div id="order-summary"></div>
+                            <hr>
+                            <div class="d-flex justify-content-between">
+                                <strong>المجموع الكلي:</strong>
+                                <strong class="text-rose-600" id="final-total">0 درهم</strong>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-rose" onclick="submitOrder()">
+                        <i class="fas fa-check me-2"></i>
+                        تأكيد الطلب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-olive-800 text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="mb-4" style="font-family: 'Playfair Display', serif;">متجر أسماء</h3>
+                    <p class="text-olive-200">
+                        متجرك المفضل للحجاب العصري والأنيق. نوفر لك أجمل التصاميم بجودة عالية وأسعار مناسبة.
+                    </p>
+                </div>
+                
+                <div class="col-lg-2">
+                    <h5 class="mb-4">روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-olive-200 text-decoration-none">الرئيسية</a></li>
+                        <li class="mb-2"><a href="products.html" class="text-olive-200 text-decoration-none">المنتجات</a></li>
+                        <li class="mb-2"><a href="deals.html" class="text-olive-200 text-decoration-none">العروض</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-olive-200 text-decoration-none">من نحن</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h5 class="mb-4">تواصلي معنا</h5>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-phone text-rose-300 me-2"></i>
+                        <span class="text-olive-200">+212 6XX XXX XXX</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-envelope text-rose-300 me-2"></i>
+                        <span class="text-olive-200">asma@hijabstore.ma</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-map-marker-alt text-rose-300 me-2"></i>
+                        <span class="text-olive-200">الرباط، المغرب</span>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4 border-olive-600">
+            
+            <div class="text-center">
+                <p class="mb-0 text-olive-200">
+                    © 2025 متجر أسماء للحجاب. جميع الحقوق محفوظة.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="cart.js"></script>
+</body>
+</html>
